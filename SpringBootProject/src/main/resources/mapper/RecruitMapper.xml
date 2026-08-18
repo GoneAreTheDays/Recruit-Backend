@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.mapper.RecruitMapper">
+
+    <!-- 이름 + 휴대폰번호 로그인 -->
+    <select id="login" resultType="Recruit">
+        SELECT *
+        FROM RECRUIT
+        WHERE NAME = #{name}
+        AND PHONE = #{phone}
+    </select>
+
+
+    <!-- 지원자 조회 -->
+    <select id="findBySeq" resultType="Recruit">
+        SELECT *
+        FROM RECRUIT
+        WHERE SEQ = #{seq}
+    </select>
+
+
+    <!-- 최초 로그인 시 지원자 생성 -->
+    <insert id="insertRecruit">
+
+        <selectKey keyProperty="seq"
+                   resultType="long"
+                   order="BEFORE">
+
+            SELECT RECRUIT_SEQ.NEXTVAL
+            FROM DUAL
+
+        </selectKey>
+
+        INSERT INTO RECRUIT
+        (
+            SEQ,
+            NAME,
+            PHONE,
+            SUBMIT
+        )
+
+        VALUES
+        (
+            #{seq},
+            #{name},
+            #{phone},
+            0
+        )
+
+    </insert>
+
+
+    <!-- 개인정보 저장 -->
+    <update id="updateRecruit">
+
+        UPDATE RECRUIT
+
+        SET
+            BIRTH=#{birth},
+            GENDER=#{gender},
+            EMAIL=#{email},
+            ADDR=#{addr},
+            LOCATION=#{location},
+            WORK_TYPE=#{workType}        
+        WHERE SEQ=#{seq}
+
+    </update>
+
+
+	<update id="submit">
+
+	    UPDATE RECRUIT
+	    SET SUBMIT = 1
+	    WHERE SEQ = #{seq} AND SUBMIT = 0
+	
+	</update>
+	
+</mapper>

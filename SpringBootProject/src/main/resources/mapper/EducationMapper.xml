@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.mapper.EducationMapper">
+
+    <select id="findByRecruitSeq"
+            resultType="Education">
+
+        SELECT *
+        FROM EDUCATION
+        WHERE SEQ=#{seq}
+        ORDER BY EDU_SEQ
+
+    </select>
+
+    <insert id="insertEducation">
+
+        <selectKey keyProperty="eduSeq"
+                   resultType="long"
+                   order="BEFORE">
+
+            SELECT EDUCATION_SEQ.NEXTVAL
+            FROM DUAL
+
+        </selectKey>
+
+        INSERT INTO EDUCATION
+        (
+            EDU_SEQ,
+            SEQ,
+            SCHOOL_NAME,
+            DIVISION,
+            START_PERIOD,
+            END_PERIOD,
+            MAJOR,
+            GRADE,
+            LOCATION
+        )
+
+        VALUES
+        (
+            #{eduSeq},
+            #{seq},
+            #{schoolName},
+            #{division},
+            #{startPeriod},
+            #{endPeriod},
+            #{major},
+            #{grade},
+            #{location}
+        )
+
+    </insert>
+
+    <update id="updateEducation">
+
+        UPDATE EDUCATION
+
+        SET
+	        SCHOOL_NAME=#{schoolName},
+	        DIVISION=#{division},
+	        START_PERIOD=#{startPeriod},
+	        END_PERIOD=#{endPeriod},
+	        MAJOR=#{major},
+	        GRADE=#{grade},
+	        LOCATION=#{location}
+        WHERE EDU_SEQ=#{eduSeq}
+
+    </update>
+
+    <delete id="deleteEducation">
+
+        DELETE
+        FROM EDUCATION
+        WHERE EDU_SEQ=#{eduSeq}
+
+    </delete>
+    
+    <delete id="deleteByRecruitSeq">
+
+	    DELETE
+	    FROM EDUCATION
+	    WHERE SEQ = #{seq}
+	
+	</delete>
+
+</mapper>

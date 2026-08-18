@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.mapper.CertificateMapper">
+
+    <select id="findByRecruitSeq"
+            resultType="Certificate">
+
+        SELECT *
+        FROM CERTIFICATE
+        WHERE SEQ=#{seq}
+        ORDER BY CERT_SEQ
+
+    </select>
+
+    <insert id="insertCertificate">
+
+        <selectKey keyProperty="certSeq"
+                   resultType="long"
+                   order="BEFORE">
+
+            SELECT CERTIFICATE_SEQ.NEXTVAL
+
+            FROM DUAL
+
+        </selectKey>
+
+        INSERT INTO CERTIFICATE
+        (
+            CERT_SEQ,
+            SEQ,
+            QUALIFI_NAME,
+            ACQU_DATE,
+            ORGANIZE_NAME
+        )
+
+        VALUES
+        (
+            #{certSeq},
+            #{seq},
+            #{qualifiName},
+            #{acquDate},
+            #{organizeName}
+        )
+
+    </insert>
+
+    <update id="updateCertificate">
+
+        UPDATE CERTIFICATE
+
+        SET
+	        QUALIFI_NAME=#{qualifiName},
+	        ACQU_DATE=#{acquDate},
+	        ORGANIZE_NAME=#{organizeName}
+        WHERE CERT_SEQ=#{certSeq}
+
+    </update>
+
+    <delete id="deleteCertificate">
+
+        DELETE
+        FROM CERTIFICATE
+        WHERE CERT_SEQ=#{certSeq}
+
+    </delete>
+    
+    <delete id="deleteByRecruitSeq">
+
+	    DELETE
+	    FROM CERTIFICATE
+	    WHERE SEQ = #{seq}
+	
+	</delete>
+
+</mapper>

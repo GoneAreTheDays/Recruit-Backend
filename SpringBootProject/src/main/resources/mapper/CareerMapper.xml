@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.mapper.CareerMapper">
+
+    <select id="findByRecruitSeq"
+            resultType="Career">
+        SELECT *
+        FROM CAREER
+        WHERE SEQ=#{seq}
+        ORDER BY CAR_SEQ
+    </select>
+
+    <insert id="insertCareer">
+
+        <selectKey keyProperty="carSeq"
+                   resultType="long"
+                   order="BEFORE">
+
+            SELECT CAREER_SEQ.NEXTVAL
+
+            FROM DUAL
+
+        </selectKey>
+
+        INSERT INTO CAREER
+        (
+            CAR_SEQ,
+            SEQ,
+            COMP_NAME,
+            LOCATION,
+            START_PERIOD,
+            END_PERIOD,
+            TASK            
+        )
+
+        VALUES
+        (
+            #{carSeq},
+            #{seq},
+            #{compName},
+            #{location},
+            #{startPeriod},
+            #{endPeriod},
+            #{task}            
+        )
+
+    </insert>
+
+    <update id="updateCareer">
+
+        UPDATE CAREER
+        SET
+	        COMP_NAME=#{compName},
+	        LOCATION=#{location},
+	        START_PERIOD=#{startPeriod},
+	        END_PERIOD=#{endPeriod},
+	        TASK=#{task}	        
+        WHERE CAR_SEQ=#{carSeq}
+
+    </update>
+
+    <delete id="deleteCareer">
+
+        DELETE
+        FROM CAREER
+        WHERE CAR_SEQ=#{carSeq}
+
+    </delete>
+    
+    <delete id="deleteByRecruitSeq">
+
+	    DELETE
+	    FROM CAREER
+	    WHERE SEQ = #{seq}
+	
+	</delete>
+
+</mapper>
